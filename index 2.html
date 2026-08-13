@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sorry Bubu 💗</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;background:radial-gradient(circle at 50% 0,#ff9fc5,#170a20 65%);color:white;min-height:100vh;overflow-x:hidden}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:0}.wrap{position:relative;z-index:2;min-height:100vh;display:grid;place-items:center;padding:24px}
+.card{width:min(760px,94vw);padding:32px 22px 28px;border:1px solid #ffffff33;border-radius:30px;background:#ffffff12;backdrop-filter:blur(18px);box-shadow:0 25px 80px #0008;text-align:center}
+h1{font-size:clamp(42px,10vw,80px);margin:5px 0 8px;text-shadow:0 0 30px #ff72ac}.sub{font-size:18px;color:#ffd9e9;margin-bottom:24px}
+.counter{font-size:28px;font-weight:800;margin:14px}.sorry{height:230px;overflow:hidden;border-radius:22px;background:#0003;border:1px solid #ffffff1f;padding:12px;display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;align-content:start}
+.item{background:#ffffff12;border:1px solid #ffffff22;border-radius:14px;padding:10px;color:#ffe6f1;animation:pop .35s ease}.item b{color:#fff}@keyframes pop{from{transform:scale(.7);opacity:0}to{transform:scale(1);opacity:1}}
+button{pointer-events:auto;position:relative;z-index:10;border:0;border-radius:999px;padding:15px 22px;margin:8px;font-weight:800;font-size:16px;cursor:pointer;color:#fff;background:linear-gradient(135deg,#ff3f91,#b33cff);box-shadow:0 8px 30px #ff3f9166;transition:.2s}button:hover{transform:translateY(-2px) scale(1.03)}
+#big{font-size:22px;margin-top:18px;min-height:35px}.heart{position:fixed;bottom:-30px;font-size:22px;animation:float 5s linear forwards;z-index:1}@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+small{opacity:.65;display:block;margin-top:18px}
+</style>
+</head>
+<body>
+<canvas id="fx"></canvas>
+<div class="wrap"><div class="card" onclick="cardClick(event)">
+<div style="font-size:54px">🥺💗</div>
+<h1>Sorry Bubu</h1>
+<div class="sub">Aik click... aur ek nayi sorry. ❤️</div>
+<div class="counter">Sorry Count: <span id="count">0</span> / 10,000</div>
+<div>
+<button onclick="add(1)">💗 Sorry Bubu</button>
+<button onclick="add(10)">🥺 10 Sorry</button>
+<button onclick="add(100)">💥 100 Sorry</button>
+<button onclick="add(1000)">🚀 1000 Sorry</button>
+</div>
+<div id="big">Button dabao, Bubu... 💕</div>
+<div class="sorry" id="sorryBox"></div>
+<button onclick="love()">💌 Click for a Secret</button>
+<button type="button" onclick="resetAll()">↻ Start Again</button>
+<small>Har click par sorry aur pyaar dono barhta jayega. 💞</small>
+</div></div>
+<script>
+let count=0;
+const msgs=["Sorry Bubu 🥺","Please maan jao 💗","Dil se sorry ❤️","Gussa chhor do na 😭","Bubu please 🫶","I really mean it 💕","100% genuine sorry 🌷","Ek aur sorry...","Tum important ho 💖","Bas ab smile kar do 😊"];
+const c=document.getElementById('count'), box=document.getElementById('sorryBox'), big=document.getElementById('big');
+function add(n){let old=count;count=Math.min(10000,count+n);c.textContent=count.toLocaleString();
+ for(let i=old;i<count;i++){let d=document.createElement('div');d.className='item';d.innerHTML='<b>#'+(i+1).toLocaleString()+'</b> '+msgs[i%msgs.length];box.prepend(d);if(box.children.length>80)box.lastChild.remove()}
+ big.textContent=count>=10000?"🎉 10,000 SORRY BUBU! Ab please smile ❤️":msgs[(count-1)%msgs.length];
+ for(let i=0;i<Math.min(10,n);i++)heart();
+}
+function love(){big.textContent="💌 Secret: Bubu, sorry se zyada tumhari smile important hai. Please forgive me. ❤️";for(let i=0;i<18;i++)heart()}
+function heart(){let h=document.createElement('div');h.className='heart';h.textContent=['💗','❤️','💕','🥺','🌸'][Math.floor(Math.random()*5)];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(3+Math.random()*4)+'s';document.body.appendChild(h);setTimeout(()=>h.remove(),7000)}
+function resetAll(){count=0;c.textContent=0;box.innerHTML='';big.textContent='Button dabao, Bubu... 💕'}
+setInterval(()=>{if(Math.random()<.45)heart()},700);
+function cardClick(e){
+  if(e.target.closest("button")) return;
+  add(1);
+}
+document.addEventListener("click",function(e){
+  if(e.target.closest("button")) return;
+  if(e.target.id==="sorryBox") add(1);
+});
+</script>
+</body>
+</html>
